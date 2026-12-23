@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 :root {
   --fluid-750: min(100vw, 750px);
   --fluid-1100: min(100vw, 1280px);
@@ -83,6 +85,32 @@ button {
   cursor: pointer;
 }
 
+::selection {
+  background: var(--c-sel-bg);
+  color: var(--c-sel-text);
+}
+
+/* custom scrollbar styling */
+::-webkit-scrollbar {
+  width: calc(10 / 750 * var(--fluid-750));
+  height: calc(10 / 750 * var(--fluid-750));
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-thumb);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-thumb-hover);
+}
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: calc(5 / 1100 * var(--fluid-1100));
+    height: calc(5 / 1100 * var(--fluid-1100));
+  }
+}
+
 .btn {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--c-text);
@@ -118,6 +146,17 @@ button {
   }
   .btn--sm {
     padding: calc(2 / 1100 * var(--fluid-1100)) calc(8 / 1100 * var(--fluid-1100));
+  }
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: calc(12 / 750 * var(--fluid-750));
+}
+@media (min-width: 1024px) {
+  .btn-group {
+    gap: calc(6 / 1100 * var(--fluid-1100));
   }
 }
 
@@ -228,9 +267,9 @@ button {
   width: calc(12 / 750 * var(--fluid-750));
   height: calc(12 / 750 * var(--fluid-750));
 }
-/* .status.is-live .status-dot {
+.status.is-live .status-dot {
   background: var(--c-accent);
-} */
+}
 /* Theme button */
 .btn--theme {
   background: transparent;
@@ -290,20 +329,21 @@ html.dark .theme-toggle-light {
 .layout {
   flex: 1;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   width: 100%;
   margin-inline: auto;
   max-width: calc(750 / 750 * var(--fluid-750));
   padding-inline: calc(32 / 750 * var(--fluid-750));
   padding-block: calc(48 / 750 * var(--fluid-750));
   gap: calc(48 / 750 * var(--fluid-750));
-}
+}   
 @media (min-width: 768px) {
   .layout {
     flex-direction: column;
     max-width: calc(1100 / 1100 * var(--fluid-1100));
     padding-inline: calc(32 / 1100 * var(--fluid-1100));
     padding-block: calc(32 / 1100 * var(--fluid-1100));
+    gap: calc(24 / 1100 * var(--fluid-1100));
   }
 }
 
@@ -564,6 +604,41 @@ html.dark .theme-toggle-light {
   background: var(--c-accent);
   transition: width 0.25s ease-out;
 }
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  gap: calc(16 / 750 * var(--fluid-750));
+}
+.check-input {
+  cursor: pointer;
+  accent-color: var(--c-accent);
+  width: calc(28 / 750 * var(--fluid-750));
+  height: calc(28 / 750 * var(--fluid-750));
+  border-radius: calc(4 / 750 * var(--fluid-750));
+}
+.check-text {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--c-soft);
+  font-size: calc(22 / 750 * var(--fluid-750));
+}
+@media (min-width: 1024px) {
+  .check {
+    gap: calc(8 / 1100 * var(--fluid-1100));
+  }
+  .check-input {
+    width: calc(14 / 1100 * var(--fluid-1100));
+    height: calc(14 / 1100 * var(--fluid-1100));
+    border-radius: calc(2 / 1100 * var(--fluid-1100));
+  }
+  .check-text {
+    font-size: calc(11 / 1100 * var(--fluid-1100));
+  }
+}
+
 .editor {
   display: flex;
   flex-direction: column;
@@ -688,6 +763,36 @@ html.dark .theme-toggle-light {
   }
 }
 
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  gap: calc(12 / 750 * var(--fluid-750));
+  padding: calc(4 / 750 * var(--fluid-750)) calc(16 / 750 * var(--fluid-750));
+  font-size: calc(22 / 750 * var(--fluid-750));
+  border-radius: calc(4 / 750 * var(--fluid-750));
+}
+.tag-count {
+  font-weight: 500;
+  color: var(--c-accent);
+}
+.tag--more {
+  color: var(--c-muted);
+  background: transparent;
+  border-color: transparent;
+}
+@media (min-width: 1024px) {
+  .tag {
+    gap: calc(6 / 1100 * var(--fluid-1100));
+    padding: calc(2 / 1100 * var(--fluid-1100)) calc(8 / 1100 * var(--fluid-1100));
+    font-size: calc(11 / 1100 * var(--fluid-1100));
+    border-radius: calc(2 / 1100 * var(--fluid-1100));
+  }
+}
 
 /* footer */
 .footer {

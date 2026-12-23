@@ -117,13 +117,13 @@
             const barWidth = Math.max(4, Math.round((count / maxCount) * 100));
 
             return `
-                <div class="freq__row">
-                    <div class="freq__word">${escapeHtml(word)}</div>
-                    <div class="freq__count">${count}</div>
-                    <div class="freq__share">${percentOfTotal}%</div>
-                    <div class="freq__dist">
+                <div class="freq-row">
+                    <div class="freq-word">${escapeHtml(word)}</div>
+                    <div class="freq-count">${count}</div>
+                    <div class="freq-share">${percentOfTotal}%</div>
+                    <div class="freq-dist">
                         <div class="bar">
-                            <div class="bar__fill" style="width: ${barWidth}%"></div>
+                            <div class="bar-fill" style="width: ${barWidth}%"></div>
                         </div>
                     </div>
                 </div>`;
@@ -159,7 +159,7 @@
             return `
                 <span class="tag">
                     <span>${escapeHtml(word)}</span>
-                    ${count > 1 ? `<span class="tag__count">${count}</span>` : ''}
+                    ${count > 1 ? `<span class="tag-count">${count}</span>` : ''}
                 </span>`;
         }).join('');
 
